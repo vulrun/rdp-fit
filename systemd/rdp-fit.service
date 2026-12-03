@@ -1,0 +1,13 @@
+[Unit]
+Description=rdp-fit: fit screens to RDP clients and keep configured resolutions
+After=graphical-session.target gnome-remote-desktop.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/rdp-fit
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

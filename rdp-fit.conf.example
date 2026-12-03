@@ -1,0 +1,35 @@
+# rdp-fit configuration
+# Installed to ~/.config/rdp-fit/rdp-fit.conf. Saved changes take effect within
+# about 2 seconds; no restart needed. Check it with:  rdp-fit --check-config
+#
+# Priority: RDP > external monitor > laptop screen.
+
+[rdp]
+# Desktop size while an RDP client is connected: WIDTHxHEIGHT or auto.
+#   1366x768 = every screen in use shows the same picture at this size.
+#              Set it to the screen size of the computer you connect from.
+#   auto     = RDP changes nothing; the screens stay as they are.
+resolution = 1366x768
+
+[monitor]
+# Any external monitor: WIDTHxHEIGHT, WIDTHxHEIGHT@HZ, or auto.
+#   2560x1080     = that size at the fastest refresh rate the monitor offers
+#   2560x1080@60  = that size at (about) that refresh rate
+#   auto          = the monitor's native size at its fastest refresh rate
+# A monitor that doesn't offer the size set here uses auto.
+resolution = auto
+
+[laptop]
+# The laptop's own screen: WIDTHxHEIGHT, WIDTHxHEIGHT@HZ, or auto.
+resolution = auto
+
+[layout]
+# Without RDP, when a monitor is plugged in and the laptop lid is open:
+#   extend       = side by side; the monitor is the main screen (top bar there)
+#   monitor-only = the laptop screen turns off
+#   mirror       = same picture on both, at the biggest size both can show
+both_screens = extend
+
+# With extend: where the laptop screen sits next to the monitor.
+#   right, left, above, below
+laptop_side = right
